@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ExternalLink, Code2, Eye, Plus, Terminal, Sparkles, Layers } from 'lucide-react';
+import { ExternalLink, Code2, Eye, Terminal, Sparkles, Layers } from 'lucide-react';
 import { Project, Language } from '../types/portfolio';
 import { UI_TRANSLATIONS } from '../data/translations';
 import { getLocalized, filterProjects } from '../utils/i18n';
@@ -9,13 +9,11 @@ import { GeometricSection } from './GeometricSection';
 interface ProjectsProps {
   projects: Project[];
   lang: Language;
-  onOpenAddProjectModal: () => void;
 }
 
 export const Projects: React.FC<ProjectsProps> = ({
   projects,
   lang,
-  onOpenAddProjectModal,
 }) => {
   const [activeCategory, setActiveCategory] = useState<string>('all');
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
@@ -49,15 +47,6 @@ export const Projects: React.FC<ProjectsProps> = ({
               {t.subheading[lang]}
             </p>
           </div>
-
-          {/* Add / Edit Custom Project Button */}
-          <button
-            onClick={onOpenAddProjectModal}
-            className="self-start md:self-auto inline-flex items-center gap-2 px-4 py-2.5 bg-[#141719] border border-[#2A2E2B] hover:border-[#C8FF00] text-xs font-mono-tech text-[#C8FF00] hover:bg-[#181D20] transition-colors clip-chamfer"
-          >
-            <Plus className="w-3.5 h-3.5" />
-            <span>{t.addCustomProject[lang]}</span>
-          </button>
         </div>
 
         {/* Filter Categories */}

@@ -20,10 +20,6 @@ export const UI_TRANSLATIONS = {
       my: 'ဆက်သွယ်ကြရအောင်',
       en: "Let's Talk",
     },
-    customize: {
-      my: 'ပြင်ဆင်ရန်',
-      en: 'Customize',
-    },
   },
   hero: {
     statusAvailable: {
@@ -192,10 +188,6 @@ export const UI_TRANSLATIONS = {
       my: 'အသေးစိတ်ကြည့်ရန်',
       en: 'Explore Details',
     },
-    addCustomProject: {
-      my: '+ ပရောဂျက်အသစ် ထည့်သွင်း/ပြင်ဆင်ရန်',
-      en: '+ Add / Edit Custom Project',
-    },
     roleLabel: {
       my: 'တာဝန်:',
       en: 'Role:',
@@ -297,52 +289,6 @@ export const UI_TRANSLATIONS = {
     disclaimer: {
       my: '* ဤ form သည် သင့် default mail app (Gmail/Outlook စသည်) ကိုဖွင့်၍ သို့မဟုတ် စာသားကူးယူ၍ တိုက်ရိုက် ပေးပို့စေပါသည်။',
       en: '* Opens your system email application (e.g. Gmail) with the message pre-filled, or allows instant clipboard copying.',
-    },
-  },
-  customizer: {
-    title: {
-      my: 'ပို့ဖိုလီယို အချက်အလက်များ ပြင်ဆင်ရန်',
-      en: 'Customize Portfolio & Edit Details',
-    },
-    subtitle: {
-      my: 'မင်းသူရိန် အတွက် ကိုယ်ပိုင်အချက်အလက်များ၊ ဓာတ်ပုံများနှင့် ပရောဂျက်များကို စိတ်ကြိုက် ပြင်ဆင်နိုင်သည်',
-      en: 'Easily update your bio, portrait URLs, contact info, and export configuration',
-    },
-    activePortrait: {
-      my: 'လက်ရှိပြသထားသော ဓာတ်ပုံ',
-      en: 'Active Portrait Image',
-    },
-    customPhotoUrl: {
-      my: 'စိတ်ကြိုက် ဓာတ်ပုံ URL ထည့်သွင်းရန်',
-      en: 'Custom Portrait Image URL',
-    },
-    applyPhoto: {
-      my: 'ဓာတ်ပုံ အတည်ပြုမည်',
-      en: 'Apply Photo',
-    },
-    resetPhoto: {
-      my: 'မူလဓာတ်ပုံ ပြန်ထားမည်',
-      en: 'Reset to Original Photo',
-    },
-    exportConfig: {
-      my: 'အချက်အလက် JSON ကူးယူမည်',
-      en: 'Copy Configuration JSON',
-    },
-    configCopied: {
-      my: 'Config JSON ကို ကူးယူပြီးပါပြီ!',
-      en: 'Configuration copied! You can save this for your records.',
-    },
-    howToPublishTitle: {
-      my: 'ပရောဂျက် အသစ်များနှင့် အချက်အလက်များ ပြင်ဆင်နည်း',
-      en: 'How to Update Details & Publish',
-    },
-    howToPublishDesc: {
-      my: 'အချက်အလက်အားလုံးကို data ဖိုင်တွင် စနစ်တကျ ဖွဲ့စည်းထားပြီး ဤနေရာမှ တိုက်ရိုက်လည်း စမ်းသပ်ပြင်ဆင်နိုင်ပါသည်။',
-      en: 'All content is decoupled and stored in src/data/portfolioData.ts. You can also test edits live here.',
-    },
-    saveChanges: {
-      my: 'သိမ်းဆည်းမည်',
-      en: 'Save & Apply',
     },
   },
   footer: {

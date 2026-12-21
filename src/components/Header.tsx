@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, Sliders, Globe, ArrowUpRight } from 'lucide-react';
+import { Menu, X, Globe, ArrowUpRight } from 'lucide-react';
 import { Language } from '../types/portfolio';
 import { UI_TRANSLATIONS } from '../data/translations';
 
@@ -7,14 +7,12 @@ interface HeaderProps {
   lang: Language;
   activeSection?: string;
   onLanguageChange: (newLang: Language) => void;
-  onOpenCustomizer: () => void;
 }
 
 export const Header: React.FC<HeaderProps> = ({
   lang,
   activeSection = '',
   onLanguageChange,
-  onOpenCustomizer,
 }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
@@ -102,7 +100,7 @@ export const Header: React.FC<HeaderProps> = ({
           })}
         </nav>
 
-        {/* Right Actions: Language Switcher, Customizer & Let's Talk CTA */}
+        {/* Right Actions: Language Switcher & Let's Talk CTA */}
         <div className="hidden md:flex items-center gap-4">
           {/* Language Switcher */}
           <div
@@ -135,19 +133,6 @@ export const Header: React.FC<HeaderProps> = ({
               EN
             </button>
           </div>
-
-          {/* Quick Customizer Toggle */}
-          <button
-            onClick={onOpenCustomizer}
-            className="flex items-center gap-1.5 px-3 py-1.5 bg-[#141719] border border-[#2A2E2B] hover:border-[#C8FF00] text-xs text-[#A6AAA5] hover:text-[#F4F5F2] transition-colors clip-chamfer"
-            title="Edit Details / Replace Photo / ပြင်ဆင်ရန်"
-            aria-label="Open portfolio profile settings"
-          >
-            <Sliders className="w-3.5 h-3.5 text-[#C8FF00]" />
-            <span className={`hidden lg:inline ${lang === 'my' ? 'font-myanmar' : 'font-mono-tech'}`}>
-              {t.customize[lang]}
-            </span>
-          </button>
 
           {/* Let's Talk CTA */}
           <a
@@ -207,17 +192,6 @@ export const Header: React.FC<HeaderProps> = ({
           </nav>
 
           <div className="pt-2 flex flex-col gap-3">
-            <button
-              onClick={() => {
-                setMobileMenuOpen(false);
-                onOpenCustomizer();
-              }}
-              className="flex items-center justify-center gap-2 w-full py-2.5 bg-[#0B0D0E] border border-[#2A2E2B] text-sm text-[#F4F5F2] clip-chamfer font-myanmar"
-            >
-              <Sliders className="w-4 h-4 text-[#C8FF00]" />
-              <span>{t.customize[lang]} (Edit Portfolio Details)</span>
-            </button>
-
             <a
               href="#contact"
               onClick={() => setMobileMenuOpen(false)}

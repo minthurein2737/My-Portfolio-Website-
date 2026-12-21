@@ -13,7 +13,6 @@ import { Skills } from './components/Skills';
 import { Projects } from './components/Projects';
 import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
-import { CustomizerModal } from './components/CustomizerModal';
 import { Toast } from './components/Toast';
 import { ScrollSpyIndicator } from './components/ScrollSpyIndicator';
 import { LedDotsBackground } from './components/LedDotsBackground';
@@ -33,10 +32,9 @@ export default function App() {
     return 'my';
   });
 
-  const [profile, setProfile] = useState<PortfolioProfile>(INITIAL_PROFILE);
-  const [projects, setProjects] = useState<Project[]>(INITIAL_PROJECTS);
+  const profile: PortfolioProfile = INITIAL_PROFILE;
+  const projects: Project[] = INITIAL_PROJECTS;
   const [activePortraitIndex, setActivePortraitIndex] = useState<number>(0);
-  const [isCustomizerOpen, setIsCustomizerOpen] = useState<boolean>(false);
   const [toastMessage, setToastMessage] = useState<string>('');
   const [isToastOpen, setIsToastOpen] = useState<boolean>(false);
 
@@ -86,10 +84,6 @@ export default function App() {
     showToast(label);
   };
 
-  const handleAddCustomProject = (newProj: Project) => {
-    setProjects((prev) => [newProj, ...prev]);
-  };
-
   return (
     <div className={`relative min-h-screen bg-[#0B0D0E] text-[#F4F5F2] flex flex-col font-sans selection:bg-[#C8FF00] selection:text-[#0B0D0E] ${lang === 'my' ? 'font-myanmar' : ''}`}>
       {/* Full-Website Running LED Dots & Electric Sparks Background */}
@@ -100,7 +94,6 @@ export default function App() {
         lang={lang}
         activeSection={activeSection}
         onLanguageChange={handleLanguageChange}
-        onOpenCustomizer={() => setIsCustomizerOpen(true)}
       />
 
       {/* Floating Geometric Scroll Spy Indicator (Desktop) */}
@@ -127,7 +120,6 @@ export default function App() {
         <Projects
           projects={projects}
           lang={lang}
-          onOpenAddProjectModal={() => setIsCustomizerOpen(true)}
         />
 
         {/* 04. Contact & Inquiries */}
@@ -140,17 +132,6 @@ export default function App() {
 
       {/* Footer */}
       <Footer profile={profile} lang={lang} />
-
-      {/* Customizer / Settings Helper Modal */}
-      <CustomizerModal
-        isOpen={isCustomizerOpen}
-        onClose={() => setIsCustomizerOpen(false)}
-        profile={profile}
-        onUpdateProfile={setProfile}
-        onAddProject={handleAddCustomProject}
-        lang={lang}
-        onToast={showToast}
-      />
 
       {/* Toast Feedback */}
       <Toast
